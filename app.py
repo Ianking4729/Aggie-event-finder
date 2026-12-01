@@ -514,7 +514,7 @@ def render_live_app():
           <p>Choose interests to rank events from the dataset. Dates below come from the event file.</p>
           <div class="meta-row">
             <span class="meta-chip">Today: {html.escape(now.strftime("%A, %B %d, %Y"))}</span>
-            <span class="meta-chip">Live Greensboro time: {html.escape(now.strftime("%I:%M %p %Z"))}</span>
+            <span class="meta-chip">Current Time: {html.escape(now.strftime("%I:%M %p %Z"))}</span>
             <span class="meta-chip">Event dates: {html.escape(date_span)}</span>
           </div>
         </section>
@@ -559,7 +559,6 @@ def render_live_app():
             ),
         )
         st.toggle("Upcoming events only", key="upcoming_only")
-        st.toggle("Motion", key="motion_on")
         st.button("Find my events", key="find_events", type="primary", width="stretch", on_click=run_search)
         st.button("Reset filters", key="reset_filters", width="stretch", on_click=clear_filters)
 
